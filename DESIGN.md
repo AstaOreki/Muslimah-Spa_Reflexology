@@ -75,8 +75,23 @@ This was an explicit rejection of the category default for spa/wellness landing 
 - One ember/terracotta accent color, carried at real page-scale weight (full buttons, glows, borders), never a scattered decoration. Gold exists alongside it strictly as an engraving material (see Colors → Named Rules), not a second accent.
 - Carved-signage type system: Marcellus display serif + Barlow tracked-caps labels.
 - All icons are hand-authored line SVGs (1.5 stroke, round caps) — no emoji, no generic icon-library aesthetic.
-- Motion is one authored device (a scroll-linked "stepped reveal," CSS-only, always-visible fallback) plus steam-rise ambient motion in the hero art.
+- Motion is a small, coherent family, every member extending an idea the world already established — never an unrelated flourish. See Motion System below.
 - A hand-authored eight-point star tessellation (`GeometricPattern`), classic to hammam and zellige tilework, appears as a low-opacity gold engraving wherever the world wants a material flourish (hero backdrop, mosaic tiles, footer divider) — never as an unrelated decorative texture.
+- The site is two pages — the homepage and `/reserve`, a real booking form — sharing one header/footer/type/color system so navigating between them never feels like leaving the world.
+
+## Motion System
+
+Five authored moments, each tied to a material or narrative idea already in this system, all opt-out via `prefers-reduced-motion` and all degrading to a fully-visible/inert default rather than breaking:
+
+- **Stepped reveal** (`.reveal`): CSS scroll-timeline entrance as sections pass, "as if passing a station." Always visible by default; the animation is a `@supports`-gated enhancement, never the only path to visibility.
+- **Steam wisps** (`.steam-wisp`): rising blurred vapor behind the hero's stone cairn — the bathhouse breathing.
+- **Rising embers** (`.ember-particle`): small glowing points drifting up from the same cairn, the literal embers the "ember" accent is named for made physical.
+- **Cursor glow** (`.glow-btn`, driven by `CursorGlow.tsx`): a soft highlight that follows the pointer across a primary button, like catching warm light. One global pointermove listener (mounted once in the root layout) updates local `--mx`/`--my` on whichever `.glow-btn` is hovered; inert without JS or under reduced motion.
+- **Scroll progress** (`.scroll-progress`): a thin ember line at the very top of the viewport tracking read progress via a pure CSS `scroll()` timeline. Unsupported browsers simply never render a visible bar — a graceful absence, not a broken one, since it carries no content.
+- **Gold shimmer** (`.pattern-shimmer`): a moving highlight band swept across a `GeometricPattern` sibling, as if light is catching the engraved gold inlay. A plain sibling element (not an SVG pseudo-element) so it composites reliably over the pattern's own independent low opacity.
+
+### Named Rules
+**The Extend, Don't Add Rule.** A new motion effect must trace to an idea already in DESIGN.md (steam, embers, engraved gold catching light, the stepped journey) or it doesn't belong — this page does not accumulate generic "special effects" for their own sake.
 
 ## Colors
 
@@ -117,6 +132,8 @@ The palette is a Committed strategy: one saturated accent (ember) carried at rea
 
 Single-column scrolling page, `max-w-6xl` content container, generous section padding (`py-24`–`py-32`, `py-20`–`py-28` in the hero). Mobile-first: the hero is full-bleed (art fills the section, text overlays on a directional scrim) at every breakpoint, promoting from a tighter `min-h-[88vh]` to `92vh` at `sm`+. The mosaic navigation section is an asymmetric bento grid (one tall tile, two stacked, one full-width banner) at `sm`+, collapsing to plain equal-height stacked tiles on mobile — an intentional asymmetry, not a uniform grid, echoing the spa-industry bento-tile convention without literal photography. The treatments grid promotes its first card to a horizontal (image-left, content-right) layout at `sm` and above, demoting to a plain stacked card below it. The membership tier grid elevates its featured (Platinum) card in scale and color at `sm`+; all three tiers are equal-width stacked cards on mobile. The footer centers a single info column (wordmark → divider glyph → hours → location/WhatsApp → circular social icons → quick-link nav → copyright) rather than a multi-column directory grid.
 
+**Cross-page navigation convention.** Because the site is two pages, every in-page anchor link is written as an absolute path (`/#treatments`, `/#packages`, `/#why`, `/#visit`) rather than a bare hash (`#treatments`) — a bare hash only resolves against the *current* page's ids, so it silently breaks when clicked from `/reserve`. `/reserve` itself is a plain absolute path. Booking-intent CTAs go to `/reserve`, optionally with `?treatment=<slug>` or `?package=<tier>` to prefill the form.
+
 ## Elevation & Depth
 
 Hybrid: sections are flat at rest (no ambient shadows), and shadows appear only as a response to state — card hover, and the featured membership tier's permanent elevated shadow (its featured status is itself a "state").
@@ -146,7 +163,7 @@ Generous, soft rounding throughout — full pill radius (`9999px`) on every butt
 - **Membership cards:** same radius family, but the featured tier inverts to a stone-950/plaster-50 dark card with a permanent shadow and an ember-bordered "Best Value" plaque — the one card on the page allowed to look categorically different from its siblings.
 
 ### Navigation
-Sticky header, stone-950/90 background with backdrop-blur (functional — keeps content legible as sections scroll underneath — not decorative glass). Plaque-style tracked-cap links; wordmark uses the same plaque label style plus a smaller uppercase subtitle.
+Sticky header, stone-950/90 background with backdrop-blur (functional — keeps content legible as sections scroll underneath — not decorative glass). Plaque-style tracked-cap links; wordmark uses the same plaque label style plus a smaller uppercase subtitle. Wordmark links to `/`; an explicit Home link (small house icon + "Home" label) leads the nav row, since the site is now two pages and a text-only logo-as-home convention isn't enough on its own. Same header renders on both pages — no page-specific variant.
 
 ### Wayfinding Rail (signature component)
 Replaces the conventional "four equal icon-plus-heading cards" feature-row pattern. Four station markers (circular icon badges) sit along a thin horizontal connecting line, alternating a slight vertical offset in pairs to avoid a rigid, uniform grid — visually a route map, not a card grid.
@@ -163,6 +180,9 @@ Bento-grid of four tiles (Our Treatments, Membership Packages, Why Guests Love U
 ### Instagram + Newsletter Row
 Two-column section: four square gradient swatches standing in for an Instagram grid (linking out to the placeholder handle) beside an email-capture form. The form is styled and functions as a real control (required email input, submit button) but — like every booking CTA on this page — has no backend; submitting is a UI affordance, not a working subscription.
 
+### Reserve Form (signature component, `/reserve`)
+A real, working form — not a UI affordance like the newsletter row. Two-column field grid on `sm`+ (name, phone, treatment, package, date, time, full-width notes), same field language as everywhere else (`rounded-2xl`, `stone-800/20` border, `ember-500` focus). Treatment and package `<select>`s can be pre-filled from the URL (`?treatment=`/`?package=`) so every booking CTA site-wide lands here with context intact. On submit, builds a plain-text summary of the entered details and opens it as a `wa.me` deep link (`whatsappLink()` in `src/lib/contact.ts`) in a new tab — the guest confirms the booking with a human on WhatsApp rather than the form pretending to save to a database that doesn't exist. The helper line under the submit button states this plainly before and after submission.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -170,6 +190,8 @@ Two-column section: four square gradient swatches standing in for an Instagram g
 - **Do** alternate dusk (stone-950) and daylight (plaster) grounds section-by-section; it is the page's structural rhythm, not a one-off hero treatment.
 - **Do** author new icons as 1.5-stroke line SVGs matching the existing set before reaching for an icon library or emoji.
 - **Do** vary card/section sizing deliberately (featured treatment card, featured pricing tier) rather than defaulting to uniform grids.
+- **Do** write in-page anchor links as absolute paths (`/#treatments`, not `#treatments`) — the site is two pages now, and a bare hash breaks when clicked from `/reserve`.
+- **Do** trace any new motion effect to an idea already in the Motion System section before adding it (see The Extend, Don't Add Rule).
 
 ### Don't:
 - **Don't** introduce a second accent *fill* hue. Ember is the only saturated fill color on the page; gold is a low-opacity linework material only (see the Gold-Is-a-Material Rule).

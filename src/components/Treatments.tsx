@@ -5,6 +5,7 @@ import { IconArrowRight, IconDroplet, IconFootprint, IconHands } from "./icons";
 const treatments = [
   {
     name: "Traditional Massage",
+    slug: "traditional-massage",
     detail: "60 / 90 / 120 Minutes",
     icon: IconHands,
     gradient:
@@ -13,6 +14,7 @@ const treatments = [
   },
   {
     name: "Foot Reflexology",
+    slug: "foot-reflexology",
     detail: "Pressure point therapy",
     icon: IconFootprint,
     gradient:
@@ -21,6 +23,7 @@ const treatments = [
   },
   {
     name: "Aromatherapy Spa",
+    slug: "aromatherapy-spa",
     detail: "Essential oil relaxation",
     icon: IconDroplet,
     gradient:
@@ -71,7 +74,7 @@ function TreatmentCard({
         <h3 className="text-xl font-normal text-ink">{treatment.name}</h3>
         <p className="text-[0.95rem] text-mist-light">{treatment.detail}</p>
         <Link
-          href="#contact"
+          href={`/reserve?treatment=${treatment.slug}`}
           className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-stone-800/25 px-5 py-2 text-[0.85rem] font-medium text-ink transition-all duration-200 hover:border-stone-800 hover:gap-2.5"
         >
           Book Now

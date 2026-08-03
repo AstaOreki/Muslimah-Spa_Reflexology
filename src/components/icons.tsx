@@ -19,6 +19,15 @@ function Base(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function IconHome(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Base {...props}>
+      <path d="M4 11.5 12 4l8 7.5" />
+      <path d="M6 10v9a1 1 0 0 0 1 1h3v-5.5h4V20h3a1 1 0 0 0 1-1v-9" />
+    </Base>
+  );
+}
+
 export function IconLeaf(props: SVGProps<SVGSVGElement>) {
   return (
     <Base {...props}>

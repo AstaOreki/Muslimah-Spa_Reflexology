@@ -55,7 +55,7 @@ export default function MembershipPackages() {
                   {tier.detail}
                 </span>
                 <Button
-                  href="#contact"
+                  href={`/reserve?package=${tier.name.toLowerCase()}`}
                   variant={tier.featured ? "ember" : "outline-dark"}
                   className="mt-3 w-full"
                 >

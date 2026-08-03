@@ -5,9 +5,9 @@ type Variant = "ember" | "stone" | "outline-dark" | "outline-light";
 
 const variants: Record<Variant, string> = {
   ember:
-    "bg-ember-500 text-stone-950 hover:bg-ember-400 active:bg-ember-600 active:scale-[0.98]",
+    "glow-btn bg-ember-500 text-stone-950 hover:bg-ember-400 active:bg-ember-600 active:scale-[0.98]",
   stone:
-    "bg-stone-950 text-plaster-50 hover:bg-stone-900 active:bg-stone-800 active:scale-[0.98]",
+    "glow-btn bg-stone-950 text-plaster-50 hover:bg-stone-900 active:bg-stone-800 active:scale-[0.98]",
   "outline-dark":
     "border border-stone-800/40 text-ink hover:border-stone-800 hover:bg-stone-950/[0.03] active:scale-[0.98]",
   "outline-light":

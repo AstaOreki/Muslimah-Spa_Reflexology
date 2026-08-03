@@ -50,7 +50,7 @@ export default function InstagramNewsletter() {
               placeholder="Your email address"
               className="w-full rounded-full border border-stone-800/20 bg-plaster-50 px-5 py-3 text-[0.9rem] text-ink placeholder:text-mist-light focus:border-ember-500"
             />
-            <Button href="#contact" variant="stone" className="shrink-0">
+            <Button href="/#visit" variant="stone" className="shrink-0">
               Sign Up
             </Button>
           </form>

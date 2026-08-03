@@ -21,11 +21,13 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      {/* engraved hammam-star linework, gold on dusk stone */}
+      {/* engraved hammam-star linework, gold on dusk stone, with a
+          periodic shimmer as if light is catching the inlay */}
       <GeometricPattern
         className="absolute inset-0 h-full w-full text-gold-400 opacity-[0.07]"
         size={56}
       />
+      <span className="pattern-shimmer absolute inset-0" aria-hidden="true" />
 
       <div className="relative mx-auto w-full max-w-6xl px-6 py-24 sm:px-10">
         <div className="max-w-xl">
@@ -53,10 +55,10 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Button href="#contact" variant="ember">
+            <Button href="/reserve" variant="ember">
               Book Appointment
             </Button>
-            <Button href="#packages" variant="outline-light">
+            <Button href="/#packages" variant="outline-light">
               View Packages
             </Button>
           </div>

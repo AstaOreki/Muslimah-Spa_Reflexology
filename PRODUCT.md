@@ -24,16 +24,16 @@ Positions the business as a premium, hygienic, professionally-staffed wellness d
 
 ## Operating Context
 
-Single scrolling landing page, no multi-page nav in the reference. Booking is represented by CTA buttons only (no functional booking backend in this build — CTAs are UI affordances, not wired to a real booking system, since none was specified). Contact/social links (Location, WhatsApp, Opening Hours, Instagram, Facebook) live in the footer. A bento-grid navigation mosaic (linking to Treatments/Packages/Why Us/Contact) and an Instagram-strip + email-newsletter row were added as structural/navigational aids, referencing spabelles.com's layout conventions — neither adds new factual claims beyond what the original sections already state.
+Two-page site: the homepage (single scrolling landing page) and `/reserve`, a dedicated booking form page. Every booking-intent CTA across the homepage (Book Appointment, each treatment's Book Now, Choose Silver/Gold/Platinum, Reserve Now, the header's Reserve button, the mosaic's Reserve Your Visit tile) links to `/reserve`, optionally with `?treatment=` or `?package=` query params that pre-select the matching form field. Non-booking CTAs (View Packages, nav Treatments/Packages/Contact, footer quick links) use absolute-path anchors (`/#treatments` etc.) so they resolve correctly from either page. Contact/social links (Location, WhatsApp, Opening Hours, Instagram, Facebook) live in the footer, present on both pages. A bento-grid navigation mosaic (linking to Treatments/Packages/Why Us/Reserve) and an Instagram-strip + email-newsletter row were added as structural/navigational aids, referencing spabelles.com's layout conventions — neither adds new factual claims beyond what the original sections already state.
 
 ## Capabilities and Constraints
 
 - Business name: undecided. Left as the literal placeholder "[Your Spa Name]" throughout the site (wordmark, page title, footer, social handles) rather than an invented brand name — user explicitly asked not to commit to a name yet. Find/replace "[Your Spa Name]" once a real name is chosen.
 - Imagery: no real photography available. Build with premium placeholder visuals (warm gradients/textures/abstract compositions), not stock photos, easy to swap for real photos later. Deliberately excludes any imagery style implying exposed skin or bodies (spabelles.com's reference photography does this; it was used only for layout/structure, not adopted for imagery content).
-- Contact details (location, WhatsApp number, opening hours, Instagram/Facebook handles): placeholders only, structured to be easily swapped for real data later.
+- Contact details (location, WhatsApp number, opening hours, Instagram/Facebook handles): placeholders only, structured to be easily swapped for real data later. Centralized in `src/lib/contact.ts` (WhatsApp number/display + a `whatsappLink()` helper) rather than duplicated per component, since the number is now used for real functionality (footer link, WhatsApp icon, and the reserve form's submission mechanism), not just display text.
 - No real pricing/session data beyond what the reference shows (Silver RM99/2 Sessions, Gold RM199/5 Sessions, Platinum RM399/Unlimited Monthly); treatments shown: Traditional Massage (60/90/120 minutes), Foot Reflexology (pressure point therapy), Aromatherapy Spa (essential oil relaxation).
-- No booking/payment integration — out of scope for this build.
-- Newsletter signup (added, spabelles-style): email input + "Sign Up" button is a UI affordance only, same category as the booking CTAs — no backend, no actual email capture wired up.
+- No booking/payment backend or database — genuinely out of scope for a client-only Next.js build with no server confirmed. The `/reserve` form is real and functional, but "booking" means: collect the guest's details client-side, then hand off to WhatsApp (`wa.me` deep link with a pre-filled message) for a human to confirm — the same honest, no-backend-required pattern already used for every other CTA on the site, just made concrete as an actual form instead of a scroll-to-footer affordance.
+- Newsletter signup (spabelles-style): email input + "Sign Up" button is a UI affordance only, same no-backend category as booking — no actual email capture wired up.
 
 ## Brand Commitments
 
@@ -53,6 +53,8 @@ Second reference (structural only): spabelles.com, a NYC nail/beauty spa site, u
 4. Mobile-first (the reference is a phone flow) with a fully considered desktop expansion, not just a stretched mobile layout.
 5. Two primary conversions (book a single treatment, reserve a membership) stay equally prominent; the design should not bury one in favor of the other.
 6. Modesty by construction, not by copy: imagery stays abstract/authored (no bodies, no skin, no photography implying either) so the site reads as culturally appropriate for a Muslimah audience without the copy needing to assert claims (women-only staff, halal certification, etc.) that were never confirmed as fact.
+7. Every "booking" affordance is honest about having no backend: rather than a form that silently does nothing on submit, `/reserve` hands off to a real, working channel (WhatsApp) with the guest's details pre-filled, so the control's promise ("book an appointment") and its actual behavior ("open WhatsApp to confirm with a human") match.
+8. Motion is material, not decoration: every effect added (rising embers, cursor glow, scroll progress, gold shimmer) extends an idea already established in DESIGN.md (steam/embers from the cairn, light catching engraved gold) rather than introducing an unrelated flourish, and every one degrades to fully-visible/inert rather than broken when unsupported or reduced-motion is requested.
 
 ## Accessibility & Inclusion
 

@@ -1,22 +1,24 @@
 import Link from "next/link";
 import { IconCamera, IconChat, IconFacebook } from "./icons";
+import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/contact";
 
 const visitInfo = [
   { label: "Location", value: "12 Jalan Ceylon, Kuala Lumpur" },
-  { label: "WhatsApp", value: "+60 12-345 6789" },
+  { label: "WhatsApp", value: WHATSAPP_DISPLAY },
 ];
 
 const social = [
   { icon: IconCamera, label: "Instagram", href: "https://instagram.com/yourspa" },
   { icon: IconFacebook, label: "Facebook", href: "https://facebook.com/yourspa" },
-  { icon: IconChat, label: "WhatsApp", href: "https://wa.me/60123456789" },
+  { icon: IconChat, label: "WhatsApp", href: whatsappLink() },
 ];
 
 const quickLinks = [
-  { label: "Treatments", href: "#treatments" },
-  { label: "Packages", href: "#packages" },
-  { label: "Why Us", href: "#why" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "Treatments", href: "/#treatments" },
+  { label: "Packages", href: "/#packages" },
+  { label: "Why Us", href: "/#why" },
+  { label: "Reserve", href: "/reserve" },
 ];
 
 export default function SiteFooter() {

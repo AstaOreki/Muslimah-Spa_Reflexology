@@ -20,7 +20,7 @@ export default function ReserveCta() {
             Book your appointment today and experience complete wellness.
           </p>
           <div className="mt-10">
-            <Button href="#visit" variant="ember">
+            <Button href="/reserve" variant="ember">
               Reserve Now
             </Button>
           </div>

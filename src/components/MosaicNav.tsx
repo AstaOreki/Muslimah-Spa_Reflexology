@@ -6,7 +6,7 @@ const tiles = [
   {
     label: "Our Treatments",
     detail: "Choose your wellness journey",
-    href: "#treatments",
+    href: "/#treatments",
     gradient:
       "radial-gradient(90% 80% at 20% 15%, var(--ember-500) 0%, var(--stone-800) 55%, var(--stone-950) 100%)",
     span: "sm:row-span-2",
@@ -14,7 +14,7 @@ const tiles = [
   {
     label: "Membership Packages",
     detail: "Silver, Gold & Platinum",
-    href: "#packages",
+    href: "/#packages",
     gradient:
       "radial-gradient(90% 80% at 85% 20%, var(--ember-400) 0%, var(--stone-800) 55%, var(--stone-950) 100%)",
     span: "",
@@ -22,7 +22,7 @@ const tiles = [
   {
     label: "Why Guests Love Us",
     detail: "Certified, private, unhurried",
-    href: "#why",
+    href: "/#why",
     gradient:
       "radial-gradient(90% 80% at 80% 85%, var(--ember-500) 0%, var(--stone-800) 55%, var(--stone-950) 100%)",
     span: "",
@@ -30,7 +30,7 @@ const tiles = [
   {
     label: "Reserve Your Visit",
     detail: "Book an appointment today",
-    href: "#contact",
+    href: "/reserve",
     gradient:
       "radial-gradient(120% 100% at 50% 20%, var(--ember-400) 0%, var(--stone-800) 60%, var(--stone-950) 100%)",
     span: "sm:col-span-2",
@@ -42,7 +42,7 @@ export default function MosaicNav() {
     <section className="bg-plaster-50 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         <div className="grid gap-4 sm:auto-rows-[220px] sm:grid-cols-2">
-          {tiles.map((tile) => (
+          {tiles.map((tile, i) => (
             <Link
               key={tile.label}
               href={tile.href}
@@ -52,6 +52,11 @@ export default function MosaicNav() {
               <GeometricPattern
                 className="absolute inset-0 h-full w-full text-gold-300 opacity-[0.09]"
                 size={40}
+              />
+              <span
+                className="pattern-shimmer absolute inset-0"
+                style={{ animationDelay: `${i * 1.4}s` }}
+                aria-hidden="true"
               />
               <div
                 className="absolute inset-0"

@@ -37,6 +37,33 @@ export default function HeroArt({ fill = false }: { fill?: boolean }) {
         )}
       </div>
 
+      {/* embers rising from the cairn */}
+      <div className="absolute inset-0">
+        {(fill
+          ? [
+              { left: "76%", delay: "0s", drift: "10px" },
+              { left: "82%", delay: "1.6s", drift: "-14px" },
+              { left: "88%", delay: "3.1s", drift: "8px" },
+              { left: "72%", delay: "2.2s", drift: "-6px" },
+            ]
+          : [
+              { left: "44%", delay: "0s", drift: "10px" },
+              { left: "52%", delay: "1.8s", drift: "-12px" },
+              { left: "58%", delay: "3.4s", drift: "6px" },
+            ]
+        ).map((p, i) => (
+          <span
+            key={i}
+            className="ember-particle"
+            style={{
+              left: p.left,
+              animationDelay: p.delay,
+              ["--drift" as string]: p.drift,
+            }}
+          />
+        ))}
+      </div>
+
       {/* stone cairn */}
       <div
         className={

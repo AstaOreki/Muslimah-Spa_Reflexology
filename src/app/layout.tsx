@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Marcellus, Barlow } from "next/font/google";
+import CursorGlow from "@/components/CursorGlow";
 import "./globals.css";
 
 const marcellus = Marcellus({
@@ -56,6 +57,8 @@ with the finish review, the verdict, and DESIGN.md.
 -->`,
           }}
         />
+        <span className="scroll-progress" aria-hidden="true" />
+        <CursorGlow />
         {children}
       </body>
     </html>
