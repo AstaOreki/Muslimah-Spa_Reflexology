@@ -6,7 +6,9 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-plaster-50/10 bg-stone-950/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
         <Link href="#top" className="flex flex-col leading-none">
-          <span className="plaque text-[0.7rem] text-plaster-50">Amara</span>
+          <span className="plaque text-[0.7rem] text-plaster-50">
+            Your Spa Name
+          </span>
           <span className="mt-1 text-[0.6rem] tracking-[0.18em] text-mist-dark uppercase">
             Reflexology &amp; Spa
           </span>

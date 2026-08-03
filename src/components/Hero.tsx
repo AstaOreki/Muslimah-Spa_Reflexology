@@ -1,14 +1,33 @@
 import Button from "./Button";
 import HeroArt from "./HeroArt";
+import GeometricPattern from "./GeometricPattern";
 import { IconLeaf } from "./icons";
 
 export default function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-stone-950 text-plaster-50"
+      className="relative flex min-h-[88vh] items-center overflow-hidden bg-stone-950 text-plaster-50 sm:min-h-[92vh]"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-20 sm:px-10 sm:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-32">
+      <HeroArt fill />
+
+      {/* legibility scrim: full-bleed art, text reads against stone-950 */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(100deg, var(--stone-950) 0%, rgba(22,17,13,0.88) 38%, rgba(22,17,13,0.35) 68%, transparent 92%)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* engraved hammam-star linework, gold on dusk stone */}
+      <GeometricPattern
+        className="absolute inset-0 h-full w-full text-gold-400 opacity-[0.07]"
+        size={56}
+      />
+
+      <div className="relative mx-auto w-full max-w-6xl px-6 py-24 sm:px-10">
         <div className="max-w-xl">
           {/* wayfinding plaque, not a stacked kicker — a mounted signage tag
               with its own bracket line down into the headline */}
@@ -41,10 +60,6 @@ export default function Hero() {
               View Packages
             </Button>
           </div>
-        </div>
-
-        <div className="flex justify-center lg:justify-end">
-          <HeroArt />
         </div>
       </div>
     </section>

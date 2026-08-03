@@ -17,7 +17,7 @@ const reasons = [
 
 export default function WhyGuestsLoveUs() {
   return (
-    <section className="bg-plaster-100 py-24 sm:py-32">
+    <section id="why" className="bg-plaster-100 py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl gap-14 px-6 sm:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
         <Reveal>
           <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-[2.5rem]">

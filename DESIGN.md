@@ -1,5 +1,5 @@
 ---
-name: Amara Reflexology & Spa
+name: Reflexology & Spa Landing Page
 description: A luxury spa landing page built as a bathhouse you walk through — dusk entrance, sunlit stone courtyard, dusk close.
 colors:
   stone-950: "#16110d"
@@ -19,6 +19,8 @@ colors:
   ink: "#221a14"
   mist-dark: "#cabaa8"
   mist-light: "#6c5c49"
+  gold-400: "#c9a54a"
+  gold-300: "#dbc07c"
 typography:
   display:
     fontFamily: "Marcellus, serif"
@@ -58,22 +60,23 @@ components:
     padding: "14px 28px"
 ---
 
-# Design System: Amara Reflexology & Spa
+# Design System: Reflexology & Spa Landing Page
 
 ## Overview
 
-**Creative North Star: "The Bathhouse Wayfinding System"**
+**Creative North Star: "The Hammam Wayfinding System"**
 
-The page is built as a walk through a premium onsen-style bathhouse rather than a hotel-brochure spa template. It opens at a dusk-lit stone entrance (hero), moves into a sunlit stone courtyard for the practical business of the page (treatments, trust, pricing), and returns to dusk to close (the reserve call-to-action and footer directory). The type and label system borrows from architectural signage — carved display lettering for headlines, tracked small-caps "plaques" for wayfinding labels — rather than a marketing eyebrow-and-kicker vocabulary.
+The page is built as a walk through a premium hammam (Islamic bathhouse) rather than a hotel-brochure spa template. It opens at a dusk-lit stone entrance (hero), moves into a sunlit stone courtyard for the practical business of the page (treatments, trust, pricing), and returns to dusk to close (the reserve call-to-action and footer directory). The type and label system borrows from architectural signage — carved display lettering for headlines, tracked small-caps "plaques" for wayfinding labels — rather than a marketing eyebrow-and-kicker vocabulary. The world was refined from an earlier onsen (Japanese bathhouse) framing to the hammam tradition specifically because the site serves a Muslimah audience: hammam culture supplies an authentic, non-appropriative source for the geometric star-tile (zellige) linework now used as the page's signature material, engraved in gold on stone.
 
-This was an explicit rejection of the category default for spa/wellness landing pages: cream backgrounds, sage accents, an italic serif display face, and stock photography of stones and candles. Nothing on this page uses that palette; nothing uses stock photography (there is none — see Evidence on Hand in PRODUCT.md). All imagery is authored abstract composition (gradient + blur "steam and stone" art), clearly not attempting to pass as real photography, ready to be replaced with real photos later.
+This was an explicit rejection of the category default for spa/wellness landing pages: cream backgrounds, sage accents, an italic serif display face, and stock photography of stones and candles. Nothing on this page uses that palette; nothing uses stock photography (there is none — see Evidence on Hand in PRODUCT.md). All imagery is authored abstract composition (gradient + blur "steam and stone" art, plus the hammam-star pattern), clearly not attempting to pass as real photography, ready to be replaced with real photos later. This absence of photography is also a deliberate modesty choice: spabelles.com (used as a structural reference for the bento-grid mosaic, Instagram/newsletter row, and footer layout) leans on close-up beauty photography that would read as immodest for this audience — its layout ideas were adapted, its imagery was not.
 
 **Key Characteristics:**
 - Warm charcoal-stone dusk sections alternate with warm stone-plaster daylight sections; this alternation is structural, not decorative.
-- One ember/terracotta accent color, carried at real page-scale weight (full buttons, glows, borders), never a scattered decoration.
+- One ember/terracotta accent color, carried at real page-scale weight (full buttons, glows, borders), never a scattered decoration. Gold exists alongside it strictly as an engraving material (see Colors → Named Rules), not a second accent.
 - Carved-signage type system: Marcellus display serif + Barlow tracked-caps labels.
 - All icons are hand-authored line SVGs (1.5 stroke, round caps) — no emoji, no generic icon-library aesthetic.
 - Motion is one authored device (a scroll-linked "stepped reveal," CSS-only, always-visible fallback) plus steam-rise ambient motion in the hero art.
+- A hand-authored eight-point star tessellation (`GeometricPattern`), classic to hammam and zellige tilework, appears as a low-opacity gold engraving wherever the world wants a material flourish (hero backdrop, mosaic tiles, footer divider) — never as an unrelated decorative texture.
 
 ## Colors
 
@@ -89,7 +92,9 @@ The palette is a Committed strategy: one saturated accent (ember) carried at rea
 - **Mist Dark** (`#cabaa8`) / **Mist Light** (`#6c5c49`): secondary text tinted from the stone hue (never plain gray) — dark-ground and light-ground variants respectively. Verified ≥4.5:1 contrast against their paired backgrounds.
 
 ### Named Rules
-**The One Accent Rule.** Ember is the only saturated color on the page. Every other color is a stone/plaster neutral. If a new element wants to stand out, it earns ember or it earns scale/weight — never a second accent hue.
+**The One Accent Rule.** Ember is the only saturated *fill* color on the page. Every other color is a stone/plaster neutral. If a new element wants to stand out, it earns ember or it earns scale/weight — never a second accent hue.
+
+**The Gold-Is-a-Material Rule.** Gold (`gold-400` / `gold-300`) exists only as thin engraved linework — the hammam-star pattern, the footer divider glyph — always at low opacity (0.07–0.5), never as a fill, a button, or body text color. It reads as an inlay in the stone, not a competing brand color.
 
 ## Typography
 
@@ -106,9 +111,11 @@ The palette is a Committed strategy: one saturated accent (ember) carried at rea
 ### Named Rules
 **The No Plain Kicker Rule.** No heading gets a stacked eyebrow line sitting directly above it. Where the brief called for one ("LUXURY WELLNESS"), it became a bordered signage plaque with an icon and a mounting bracket line into the headline — a different visual object, not a softened kicker.
 
+**Known gap:** small UI text (labels, captions, sub-detail lines) uses a hand-tuned range roughly between `0.6rem` and `1.15rem` rather than a strict discrete ramp — each value was chosen per-context (button padding fit, plaque legibility, card hierarchy) rather than snapped to fixed steps. New work should reuse an existing value from a sibling component before introducing a new one; a future pass to consolidate this into a real token scale is legitimate but out of scope for a landing-page build of this size.
+
 ## Layout
 
-Single-column scrolling page, `max-w-6xl` content container, generous section padding (`py-24`–`py-32`, `py-20`–`py-28` in the hero). Mobile-first: hero and journey markers stack vertically under `lg`/`sm` breakpoints; the treatments grid promotes its first card to a horizontal (image-left, content-right) layout at `sm` and above, demoting to a plain stacked card below it — deliberate asymmetry, not a uniform 3-up grid. The membership tier grid elevates its featured (Platinum) card in scale and color at `sm`+; all three tiers are equal-width stacked cards on mobile. The footer directory is a `2-col → 5-col` grid; an odd trailing item spans both mobile columns so it centers instead of hanging off-center.
+Single-column scrolling page, `max-w-6xl` content container, generous section padding (`py-24`–`py-32`, `py-20`–`py-28` in the hero). Mobile-first: the hero is full-bleed (art fills the section, text overlays on a directional scrim) at every breakpoint, promoting from a tighter `min-h-[88vh]` to `92vh` at `sm`+. The mosaic navigation section is an asymmetric bento grid (one tall tile, two stacked, one full-width banner) at `sm`+, collapsing to plain equal-height stacked tiles on mobile — an intentional asymmetry, not a uniform grid, echoing the spa-industry bento-tile convention without literal photography. The treatments grid promotes its first card to a horizontal (image-left, content-right) layout at `sm` and above, demoting to a plain stacked card below it. The membership tier grid elevates its featured (Platinum) card in scale and color at `sm`+; all three tiers are equal-width stacked cards on mobile. The footer centers a single info column (wordmark → divider glyph → hours → location/WhatsApp → circular social icons → quick-link nav → copyright) rather than a multi-column directory grid.
 
 ## Elevation & Depth
 
@@ -147,6 +154,15 @@ Replaces the conventional "four equal icon-plus-heading cards" feature-row patte
 ### Icons
 All hand-authored SVG, 24×24 viewBox, 1.5 stroke width, round caps/joins, `currentColor` stroke, no fills. No emoji, no third-party icon library. Kept intentionally simple/graphic to match the line-signage type system.
 
+### Hammam Star Pattern (signature component)
+`GeometricPattern` tiles an eight-point star from two overlapping squares (one rotated 45°) — the classic hammam/zellige tessellation construction. Rendered in `gold-400`/`gold-300` at low opacity (0.07 on dusk grounds, 0.09 on mosaic tiles). Requires enough area to show at least one full tile repeat (≥ ~150px) — using it as a thin one-line-tall strip crops the tessellation into unrecognizable fragments; use the simple line–diamond–line ornament glyph (see footer) for thin dividers instead.
+
+### Mosaic Navigation (signature component)
+Bento-grid of four tiles (Our Treatments, Membership Packages, Why Guests Love Us, Reserve Your Visit), each an authored ember/stone gradient with the hammam-star overlay and a bottom-anchored label + "Explore" link, linking to the corresponding in-page section. Functions as both a visual centerpiece (spabelles-style category tiles) and a real site map — every tile label and sub-label is a direct quote or close paraphrase of that section's own copy, never a new claim.
+
+### Instagram + Newsletter Row
+Two-column section: four square gradient swatches standing in for an Instagram grid (linking out to the placeholder handle) beside an email-capture form. The form is styled and functions as a real control (required email input, submit button) but — like every booking CTA on this page — has no backend; submitting is a UI affordance, not a working subscription.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -156,7 +172,9 @@ All hand-authored SVG, 24×24 viewBox, 1.5 stroke width, round caps/joins, `curr
 - **Do** vary card/section sizing deliberately (featured treatment card, featured pricing tier) rather than defaulting to uniform grids.
 
 ### Don't:
-- **Don't** introduce a second accent hue. Ember is the only saturated color on the page.
+- **Don't** introduce a second accent *fill* hue. Ember is the only saturated fill color on the page; gold is a low-opacity linework material only (see the Gold-Is-a-Material Rule).
 - **Don't** add a stacked eyebrow-above-heading kicker anywhere; use the plaque-tag pattern instead if a small label is genuinely needed.
 - **Don't** default to a hidden/opacity-0 element for any content that should be visible without JavaScript or scroll-timeline support — see the `.reveal` utility in `globals.css`, which is visible-by-default and animates only as a `@supports`-gated enhancement.
 - **Don't** use cream/sage or an italic serif+cream-paper pairing — that combination is the category default this system was built to avoid.
+- **Don't** use real or stock photography of people, skin, or bodies — the no-photography, authored-abstract-art convention is a deliberate modesty choice for this audience, not just a placeholder-imagery stopgap. If real photography is added later, keep it to interiors, textures, and products — not people.
+- **Don't** tile `GeometricPattern` into an area too thin to show a full repeat (see Hammam Star Pattern above) — it will render as broken fragments instead of a star motif.

@@ -24,6 +24,11 @@
   --ink: #221a14;
   --mist-on-dark: #cabaa8;
   --mist-on-light: #6c5c49;
+
+  /* gold — engraved hammam-tile linework only, never a fill or a second
+     brand accent; a material (leaf/inlay), not a competing hue */
+  --gold-400: #c9a54a;
+  --gold-300: #dbc07c;
 }
 
 @theme inline {
@@ -47,6 +52,9 @@
   --color-ink: var(--ink);
   --color-mist-dark: var(--mist-on-dark);
   --color-mist-light: var(--mist-on-light);
+
+  --color-gold-400: var(--gold-400);
+  --color-gold-300: var(--gold-300);
 
   --font-display: var(--font-display);
   --font-body: var(--font-body);

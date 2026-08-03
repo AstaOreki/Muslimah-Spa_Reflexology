@@ -15,7 +15,7 @@ const barlow = Barlow({
 });
 
 export const metadata: Metadata = {
-  title: "Amara Reflexology & Spa — Relax Your Body. Refresh Your Mind.",
+  title: "[Your Spa Name] — Relax Your Body. Refresh Your Mind.",
   description:
     "Premium spa treatments, authentic reflexology, aromatherapy and wellness experiences in Kuala Lumpur, designed to restore balance.",
 };
