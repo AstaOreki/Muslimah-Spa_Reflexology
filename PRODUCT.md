@@ -49,6 +49,8 @@ Four user-supplied stock photos (professional spa photography): a traditional ba
 
 A fifth user-supplied photo (`src/image/main.png`): a hijab-wearing woman in a spa robe, relaxed in a lounge chair with a garden view, holding tea — fully modest (face/hands only), genuinely on-brand for this audience rather than a scoped exception. Used as the hero's background photo, replacing the abstract gradient base layer only; every other hero effect (steam wisps, rising embers, stone cairn, grain, the hammam-star pattern, the gold shimmer, the legibility scrim) was kept exactly as authored, layered on top of the photo instead of the gradient.
 
+Three more user-supplied photos, all modest (no skin exposure beyond face/hands/feet, consistent with the rest): `src/image/services.png` (a hijab-wearing therapist performing a foot treatment), `member.png` (five hijab-wearing guests socializing in a lounge — reads as a membership/community moment), and `reserve.png` (a reception-desk tablet literally showing a "RESERVE YOUR VISIT" booking screen, with tea and orchids). Wired into the Mosaic Navigation tiles: Our Treatments → `services`, Membership Packages → `member`, Reserve Your Visit → `reserve`. The Why Guests Love Us tile reuses `spa-ambience.png` (already used in that section's own panel) since no distinct photo was supplied for it. A fourth file, `src/image/treatment.png`, was supplied but saved as 0 bytes (empty/corrupted) — not used; flagged to the user to re-save if it was meant to be a distinct image.
+
 ## Product Principles
 
 1. Structure and content fidelity to the reference wireframe (section order, copy, pricing) is preserved; visual treatment is fully reimagined into a premium, warm, editorial spa aesthetic (not literal grayscale/black-and-white wireframe styling).
@@ -62,4 +64,4 @@ A fifth user-supplied photo (`src/image/main.png`): a hijab-wearing woman in a s
 
 ## Accessibility & Inclusion
 
-No specific standard mandated by the user. Build to solid baseline practice: semantic landmarks, sufficient color contrast, visible focus states, alt text on decorative/placeholder imagery marked appropriately, and touch targets sized for mobile tap use given the mobile-first source material.
+No specific standard mandated by the user. Build to solid baseline practice: semantic landmarks, sufficient color contrast, visible focus states, alt text on decorative/placeholder imagery marked appropriately, and touch targets sized for mobile tap use given the mobile-first source material. Touch targets were explicitly audited (real `getBoundingClientRect` measurements at 320–414px viewport widths, not assumed from CSS) after the user asked for a mobile-compatibility pass — the header wordmark, treatment "Book Now" links, and footer quick-nav links were all under 40px and enlarged via padding without changing visual spacing. Verified no horizontal overflow on either page across that same width range.

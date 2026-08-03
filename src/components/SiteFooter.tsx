@@ -79,7 +79,7 @@ export default function SiteFooter() {
             <Link
               key={label}
               href={href}
-              className="plaque text-[0.65rem] text-mist-dark transition-colors hover:text-plaster-50"
+              className="plaque -my-3 py-3 text-[0.65rem] text-mist-dark transition-colors hover:text-plaster-50"
             >
               {label}
             </Link>

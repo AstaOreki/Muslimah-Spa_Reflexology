@@ -1,38 +1,45 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import GeometricPattern from "./GeometricPattern";
 import { IconArrowRight } from "./icons";
+import servicesPhoto from "@/image/services.png";
+import memberPhoto from "@/image/member.png";
+import spaAmbiencePhoto from "@/image/spa-ambience.png";
+import reservePhoto from "@/image/reserve.png";
 
-const tiles = [
+const tiles: {
+  label: string;
+  detail: string;
+  href: string;
+  photo: StaticImageData;
+  span: string;
+}[] = [
   {
     label: "Our Treatments",
     detail: "Choose your wellness journey",
     href: "/#treatments",
-    gradient:
-      "radial-gradient(90% 80% at 20% 15%, var(--ember-500) 0%, var(--stone-800) 55%, var(--stone-950) 100%)",
+    photo: servicesPhoto,
     span: "sm:row-span-2",
   },
   {
     label: "Membership Packages",
     detail: "Silver, Gold & Platinum",
     href: "/#packages",
-    gradient:
-      "radial-gradient(90% 80% at 85% 20%, var(--ember-400) 0%, var(--stone-800) 55%, var(--stone-950) 100%)",
+    photo: memberPhoto,
     span: "",
   },
   {
     label: "Why Guests Love Us",
     detail: "Certified, private, unhurried",
     href: "/#why",
-    gradient:
-      "radial-gradient(90% 80% at 80% 85%, var(--ember-500) 0%, var(--stone-800) 55%, var(--stone-950) 100%)",
+    photo: spaAmbiencePhoto,
     span: "",
   },
   {
     label: "Reserve Your Visit",
     detail: "Book an appointment today",
     href: "/reserve",
-    gradient:
-      "radial-gradient(120% 100% at 50% 20%, var(--ember-400) 0%, var(--stone-800) 60%, var(--stone-950) 100%)",
+    photo: reservePhoto,
     span: "sm:col-span-2",
   },
 ];
@@ -47,8 +54,15 @@ export default function MosaicNav() {
               key={tile.label}
               href={tile.href}
               className={`group relative flex min-h-[180px] flex-col justify-end overflow-hidden rounded-3xl p-7 text-plaster-50 transition-transform duration-300 hover:-translate-y-1 ${tile.span}`}
-              style={{ background: tile.gradient }}
             >
+              <Image
+                src={tile.photo}
+                alt=""
+                fill
+                sizes="(min-width: 640px) 50vw, 100vw"
+                className="object-cover"
+                placeholder="blur"
+              />
               <GeometricPattern
                 className="absolute inset-0 h-full w-full text-gold-300 opacity-[0.09]"
                 size={40}
@@ -62,7 +76,7 @@ export default function MosaicNav() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(0deg, rgba(22,17,13,0.65) 0%, rgba(22,17,13,0.1) 55%, transparent 80%)",
+                    "linear-gradient(0deg, rgba(22,17,13,0.72) 0%, rgba(22,17,13,0.15) 55%, transparent 80%)",
                 }}
                 aria-hidden="true"
               />

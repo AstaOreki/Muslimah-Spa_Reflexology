@@ -97,7 +97,7 @@ function TreatmentCard({
         <p className="text-[0.95rem] text-mist-light">{treatment.detail}</p>
         <Link
           href={`/reserve?treatment=${treatment.slug}`}
-          className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-stone-800/25 px-5 py-2 text-[0.85rem] font-medium text-ink transition-all duration-200 hover:border-stone-800 hover:gap-2.5"
+          className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-stone-800/25 px-5 py-2.5 text-[0.85rem] font-medium text-ink transition-all duration-200 hover:border-stone-800 hover:gap-2.5"
         >
           Book Now
           <IconArrowRight className="h-3.5 w-3.5" />
