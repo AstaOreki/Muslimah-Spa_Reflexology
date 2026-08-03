@@ -2,6 +2,7 @@ import Button from "./Button";
 import HeroArt from "./HeroArt";
 import GeometricPattern from "./GeometricPattern";
 import { IconLeaf } from "./icons";
+import heroPhoto from "@/image/main.png";
 
 export default function Hero() {
   return (
@@ -9,7 +10,7 @@ export default function Hero() {
       id="top"
       className="relative flex min-h-[88vh] items-center overflow-hidden bg-stone-950 text-plaster-50 sm:min-h-[92vh]"
     >
-      <HeroArt fill />
+      <HeroArt fill photo={heroPhoto} />
 
       {/* legibility scrim: full-bleed art, text reads against stone-950 */}
       <div

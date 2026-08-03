@@ -47,6 +47,8 @@ Second reference (structural only): spabelles.com, a NYC nail/beauty spa site, u
 
 Four user-supplied stock photos (professional spa photography): a traditional back massage, a foot reflexology treatment, an aromatherapy/oils setup, and a hot-stone foot treatment among orchids. Placed in `src/image/`, wired into the three Treatments cards (one each) and the Why Guests Love Us panel (the hot-stone photo). The massage photo shows bare-skin exposure; see Capabilities and Constraints for the explicit user decision to use it despite the modesty default.
 
+A fifth user-supplied photo (`src/image/main.png`): a hijab-wearing woman in a spa robe, relaxed in a lounge chair with a garden view, holding tea — fully modest (face/hands only), genuinely on-brand for this audience rather than a scoped exception. Used as the hero's background photo, replacing the abstract gradient base layer only; every other hero effect (steam wisps, rising embers, stone cairn, grain, the hammam-star pattern, the gold shimmer, the legibility scrim) was kept exactly as authored, layered on top of the photo instead of the gradient.
+
 ## Product Principles
 
 1. Structure and content fidelity to the reference wireframe (section order, copy, pricing) is preserved; visual treatment is fully reimagined into a premium, warm, editorial spa aesthetic (not literal grayscale/black-and-white wireframe styling).

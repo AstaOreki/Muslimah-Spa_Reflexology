@@ -1,11 +1,20 @@
+import Image, { type StaticImageData } from "next/image";
+
 /**
- * Authored placeholder composition — a stacked stone cairn under rising
- * steam and ember light, built from gradients and blur rather than stock
- * photography. Swap for real interior/treatment photography later; nothing
- * here is meant to read as a photograph. `fill` stretches it edge-to-edge
- * as a hero backdrop instead of a constrained card.
+ * Authored composition — a stacked stone cairn under rising steam and
+ * ember light, built from gradients and blur rather than stock
+ * photography. `fill` stretches it edge-to-edge as a hero backdrop
+ * instead of a constrained card. An optional `photo` swaps the flat
+ * gradient base layer for a real image, while every effect layered on
+ * top (steam, embers, cairn, grain) stays exactly as authored.
  */
-export default function HeroArt({ fill = false }: { fill?: boolean }) {
+export default function HeroArt({
+  fill = false,
+  photo,
+}: {
+  fill?: boolean;
+  photo?: StaticImageData;
+}) {
   return (
     <div
       className={
@@ -15,14 +24,26 @@ export default function HeroArt({ fill = false }: { fill?: boolean }) {
       }
       aria-hidden="true"
     >
-      <div
-        className="absolute inset-0"
-        style={{
-          background: fill
-            ? "radial-gradient(85% 70% at 82% 78%, var(--ember-600) 0%, var(--stone-900) 42%, var(--stone-950) 78%)"
-            : "radial-gradient(120% 90% at 78% 88%, var(--ember-600) 0%, var(--stone-900) 46%, var(--stone-950) 100%)",
-        }}
-      />
+      {photo ? (
+        <Image
+          src={photo}
+          alt=""
+          fill
+          priority
+          placeholder="blur"
+          sizes="100vw"
+          className="object-cover"
+        />
+      ) : (
+        <div
+          className="absolute inset-0"
+          style={{
+            background: fill
+              ? "radial-gradient(85% 70% at 82% 78%, var(--ember-600) 0%, var(--stone-900) 42%, var(--stone-950) 78%)"
+              : "radial-gradient(120% 90% at 78% 88%, var(--ember-600) 0%, var(--stone-900) 46%, var(--stone-950) 100%)",
+          }}
+        />
+      )}
 
       {/* steam wisps */}
       <div className="absolute inset-0 opacity-70 mix-blend-screen">
