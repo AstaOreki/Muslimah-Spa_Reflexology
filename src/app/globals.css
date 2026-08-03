@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root {
+  /* dusk — the bathhouse entrance/close, evening stone */
+  --stone-950: #16110d;
+  --stone-900: #221a14;
+  --stone-800: #34281f;
+  --stone-700: #4a392c;
+  --stone-600: #6b5442;
+
+  /* ember — the one accent, carried at real weight */
+  --ember-600: #a8501f;
+  --ember-500: #c1662e;
+  --ember-400: #d9834b;
+  --ember-300: #e8a878;
+  --ember-200: #f2c9a3;
+
+  /* plaster — the daylight courtyard */
+  --plaster-50: #eee8dc;
+  --plaster-100: #e5ddcc;
+  --plaster-200: #d7cbb2;
+  --plaster-line: #cabb9c;
+
+  --ink: #221a14;
+  --mist-on-dark: #cabaa8;
+  --mist-on-light: #6c5c49;
+}
+
+@theme inline {
+  --color-stone-950: var(--stone-950);
+  --color-stone-900: var(--stone-900);
+  --color-stone-800: var(--stone-800);
+  --color-stone-700: var(--stone-700);
+  --color-stone-600: var(--stone-600);
+
+  --color-ember-600: var(--ember-600);
+  --color-ember-500: var(--ember-500);
+  --color-ember-400: var(--ember-400);
+  --color-ember-300: var(--ember-300);
+  --color-ember-200: var(--ember-200);
+
+  --color-plaster-50: var(--plaster-50);
+  --color-plaster-100: var(--plaster-100);
+  --color-plaster-200: var(--plaster-200);
+  --color-plaster-line: var(--plaster-line);
+
+  --color-ink: var(--ink);
+  --color-mist-dark: var(--mist-on-dark);
+  --color-mist-light: var(--mist-on-light);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), serif;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--ember-300);
+  color: var(--stone-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ember-500);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* wayfinding label — the small tracked-caps plaque type used for signage,
+   labels, eyebrows-that-aren't-eyebrows, and section wordmarks */
+.plaque {
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* the one authored motion: a stepped reveal, as if passing a station.
+   Content is fully visible by default; the entrance animation is a CSS
+   scroll-driven enhancement only, so it can never leave content hidden —
+   no JS, no observer, no post-load flash, no permanently-blank section in
+   a browser or capture tool that never fires a scroll/intersection event. */
+.reveal {
+  opacity: 1;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      animation: rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+
+/* hero art: rising steam wisps behind the stone cairn */
+.steam-wisp {
+  position: absolute;
+  bottom: 8%;
+  border-radius: 999px;
+  background: linear-gradient(
+    to top,
+    rgba(238, 232, 220, 0.32),
+    rgba(238, 232, 220, 0) 75%
+  );
+  filter: blur(14px);
+  animation: steam-rise 6s ease-in-out infinite;
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scaleY(0.9);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-45%) scaleY(1.15);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam-wisp {
+    animation: none;
+    opacity: 0.4;
+  }
+}

@@ -1,0 +1,49 @@
+/**
+ * Authored placeholder composition — a stacked stone cairn under rising
+ * steam and ember light, built from gradients and blur rather than stock
+ * photography. Swap for real interior/treatment photography later; nothing
+ * here is meant to read as a photograph.
+ */
+export default function HeroArt() {
+  return (
+    <div
+      className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2.5rem] sm:aspect-[3/4]"
+      aria-hidden="true"
+    >
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(120% 90% at 78% 88%, var(--ember-600) 0%, var(--stone-900) 46%, var(--stone-950) 100%)",
+        }}
+      />
+
+      {/* steam wisps */}
+      <div className="absolute inset-0 opacity-70 mix-blend-screen">
+        <span className="steam-wisp left-[28%] h-[85%] w-14 [animation-delay:0s]" />
+        <span className="steam-wisp left-[48%] h-[70%] w-10 [animation-delay:1.4s]" />
+        <span className="steam-wisp left-[66%] h-[90%] w-16 [animation-delay:0.7s]" />
+      </div>
+
+      {/* stone cairn */}
+      <div className="absolute bottom-[9%] left-1/2 flex -translate-x-1/2 flex-col items-center gap-[6px]">
+        <div className="h-6 w-24 rounded-full bg-gradient-to-b from-stone-600 to-stone-800 shadow-[0_10px_18px_rgba(0,0,0,0.35)]" />
+        <div className="h-8 w-36 rounded-full bg-gradient-to-b from-stone-700 to-stone-900 shadow-[0_12px_20px_rgba(0,0,0,0.4)]" />
+        <div className="h-10 w-48 rounded-full bg-gradient-to-b from-ember-600/70 via-stone-800 to-stone-950 shadow-[0_14px_26px_rgba(0,0,0,0.45)]" />
+      </div>
+
+      {/* grain */}
+      <svg className="absolute inset-0 h-full w-full opacity-[0.06]">
+        <filter id="hero-grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#hero-grain)" />
+      </svg>
+
+      <div
+        className="pointer-events-none absolute inset-0 rounded-[2.5rem] ring-1 ring-inset ring-plaster-50/10"
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
