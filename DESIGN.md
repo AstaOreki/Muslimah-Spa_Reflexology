@@ -159,7 +159,7 @@ Generous, soft rounding throughout — full pill radius (`9999px`) on every butt
 - All variants share the same padding, radius, and transition timing — one button system, four color contexts.
 
 ### Cards
-- **Treatment cards:** `2.5rem`-radius (via `rounded-3xl`), `plaster-line`-bordered, plaster-50 background; the abstract art panel sits flush at the top/left edge (no internal padding), content padded `1.75rem`. Shadow only on hover.
+- **Treatment cards:** `2.5rem`-radius (via `rounded-3xl`), `plaster-line`-bordered, plaster-50 background; the media panel sits flush at the top/left edge (no internal padding), content padded `1.75rem`. Shadow only on hover. Media is now real photography (`next/image`, `object-cover`, blur placeholder) with a small circular icon badge (bottom-left, `plaster-50/90` + backdrop-blur) preserving the icon-language thread the abstract-art version carried — the icon is load-bearing for the design system's identity, the photo underneath it is swappable. The featured (horizontal) card's media panel takes `sm:h-full` to match its CSS-grid row; the two stacked cards keep a fixed `aspect-[4/3]` at every breakpoint instead, since they have no grid context to inherit a height from — applying `h-full` there collapses the panel to zero height (all its children are `absolute`/`fill`, so it has no intrinsic content to size by). Any future all-`absolute`-children media panel outside a grid needs the same fixed-aspect treatment, not `h-full`.
 - **Membership cards:** same radius family, but the featured tier inverts to a stone-950/plaster-50 dark card with a permanent shadow and an ember-bordered "Best Value" plaque — the one card on the page allowed to look categorically different from its siblings.
 
 ### Navigation
@@ -192,11 +192,12 @@ A real, working form — not a UI affordance like the newsletter row. Two-column
 - **Do** vary card/section sizing deliberately (featured treatment card, featured pricing tier) rather than defaulting to uniform grids.
 - **Do** write in-page anchor links as absolute paths (`/#treatments`, not `#treatments`) — the site is two pages now, and a bare hash breaks when clicked from `/reserve`.
 - **Do** trace any new motion effect to an idea already in the Motion System section before adding it (see The Extend, Don't Add Rule).
+- **Do** static-import real photos from `src/image/` (`next/image` + `placeholder="blur"`) rather than dropping them in `public/` — automatic optimization, sizing, and blur placeholder generation come for free. Pair every photo with its treatment's line-icon badge so the icon system stays the throughline even where photography replaces abstract art.
 
 ### Don't:
 - **Don't** introduce a second accent *fill* hue. Ember is the only saturated fill color on the page; gold is a low-opacity linework material only (see the Gold-Is-a-Material Rule).
 - **Don't** add a stacked eyebrow-above-heading kicker anywhere; use the plaque-tag pattern instead if a small label is genuinely needed.
 - **Don't** default to a hidden/opacity-0 element for any content that should be visible without JavaScript or scroll-timeline support — see the `.reveal` utility in `globals.css`, which is visible-by-default and animates only as a `@supports`-gated enhancement.
 - **Don't** use cream/sage or an italic serif+cream-paper pairing — that combination is the category default this system was built to avoid.
-- **Don't** use real or stock photography of people, skin, or bodies — the no-photography, authored-abstract-art convention is a deliberate modesty choice for this audience, not just a placeholder-imagery stopgap. If real photography is added later, keep it to interiors, textures, and products — not people.
+- **Don't** default to real or stock photography of people, skin, or bodies for *new* work — the no-photography, authored-abstract-art convention is the deliberate modesty default for this audience. Treatments and Why Guests Love Us are a scoped, explicit exception the user opted into after being shown the skin-exposure tradeoff (see PRODUCT.md Principle 6); don't extend that exception to other sections without the same explicit check-in.
 - **Don't** tile `GeometricPattern` into an area too thin to show a full repeat (see Hammam Star Pattern above) — it will render as broken fragments instead of a star motif.

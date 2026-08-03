@@ -1,6 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
 import { IconArrowRight, IconDroplet, IconFootprint, IconHands } from "./icons";
+import massagePhoto from "@/image/treatment-massage.png";
+import reflexologyPhoto from "@/image/treatment-reflexology.png";
+import aromatherapyPhoto from "@/image/treatment-aromatherapy.png";
 
 const treatments = [
   {
@@ -8,8 +12,7 @@ const treatments = [
     slug: "traditional-massage",
     detail: "60 / 90 / 120 Minutes",
     icon: IconHands,
-    gradient:
-      "radial-gradient(120% 100% at 15% 20%, var(--ember-300) 0%, var(--stone-700) 55%, var(--stone-900) 100%)",
+    image: massagePhoto,
     featured: true,
   },
   {
@@ -17,8 +20,7 @@ const treatments = [
     slug: "foot-reflexology",
     detail: "Pressure point therapy",
     icon: IconFootprint,
-    gradient:
-      "radial-gradient(120% 100% at 80% 15%, var(--ember-400) 0%, var(--stone-800) 55%, var(--stone-950) 100%)",
+    image: reflexologyPhoto,
     featured: false,
   },
   {
@@ -26,32 +28,47 @@ const treatments = [
     slug: "aromatherapy-spa",
     detail: "Essential oil relaxation",
     icon: IconDroplet,
-    gradient:
-      "radial-gradient(120% 100% at 20% 85%, var(--ember-300) 0%, var(--stone-700) 50%, var(--stone-900) 100%)",
+    image: aromatherapyPhoto,
     featured: false,
   },
 ];
 
 function TreatmentArt({
-  gradient,
+  image,
+  alt,
   Icon,
+  horizontal,
 }: {
-  gradient: string;
+  image: (typeof treatments)[number]["image"];
+  alt: string;
   Icon: typeof IconHands;
+  horizontal: boolean;
 }) {
   return (
     <div
-      className="relative flex aspect-[4/3] items-center justify-center overflow-hidden sm:aspect-auto sm:h-full"
-      style={{ background: gradient }}
-      aria-hidden="true"
+      className={`relative aspect-[4/3] overflow-hidden ${
+        horizontal ? "sm:aspect-auto sm:h-full" : ""
+      }`}
     >
-      <Icon className="h-10 w-10 text-plaster-50/85" />
-      <svg className="absolute inset-0 h-full w-full opacity-[0.05]">
-        <filter id="treatment-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#treatment-grain)" />
-      </svg>
+      <Image
+        src={image}
+        alt={alt}
+        fill
+        sizes="(min-width: 640px) 50vw, 100vw"
+        className="object-cover"
+        placeholder="blur"
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(0deg, rgba(22,17,13,0.25) 0%, transparent 35%)",
+        }}
+        aria-hidden="true"
+      />
+      <span className="absolute bottom-4 left-4 flex h-10 w-10 items-center justify-center rounded-full bg-plaster-50/90 text-ember-600 backdrop-blur-sm">
+        <Icon className="h-4.5 w-4.5" />
+      </span>
     </div>
   );
 }
@@ -69,7 +86,12 @@ function TreatmentCard({
         horizontal ? "sm:grid sm:grid-cols-2" : ""
       }`}
     >
-      <TreatmentArt gradient={treatment.gradient} Icon={treatment.icon} />
+      <TreatmentArt
+        image={treatment.image}
+        alt={treatment.name}
+        Icon={treatment.icon}
+        horizontal={horizontal}
+      />
       <div className="flex flex-col items-start gap-3 p-7 sm:justify-center">
         <h3 className="text-xl font-normal text-ink">{treatment.name}</h3>
         <p className="text-[0.95rem] text-mist-light">{treatment.detail}</p>
